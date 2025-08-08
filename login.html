@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciar sesión - Tienda B2B</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-box {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(60,60,120,0.12);
+      padding: 2.5rem 2rem 2rem 2rem;
+      width: 100%;
+      max-width: 380px;
+      animation: fadeIn 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+    .logo {
+      display: block;
+      margin: 0 auto 1.5rem auto;
+      height: 60px;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.08));
+    }
+    .form-label {
+      font-weight: 600;
+      color: #374151;
+    }
+    .input-group-text {
+      background: #f1f5f9;
+      border: none;
+      color: #6366f1;
+      font-size: 1.2rem;
+    }
+    .form-control:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px #6366f133;
+    }
+    .btn-modern {
+      background: linear-gradient(90deg, #6366f1 0%, #60a5fa 100%);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      transition: box-shadow 0.2s, transform 0.2s;
+      box-shadow: 0 2px 8px rgba(99,102,241,0.08);
+    }
+    .btn-modern:hover {
+      box-shadow: 0 4px 16px rgba(99,102,241,0.16);
+      transform: translateY(-2px) scale(1.03);
+      color: #fff;
+    }
+    .show-hide {
+      cursor: pointer;
+      color: #6366f1;
+      font-size: 1.1rem;
+      user-select: none;
+    }
+    .error-msg {
+      display: none;
+      color: #ef4444;
+      font-weight: 500;
+      margin-top: 0.5rem;
+      text-align: center;
+      animation: shake 0.3s;
+    }
+    .error-msg.active {
+      display: block;
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+    @media (max-width: 500px) {
+      .login-box { padding: 1.5rem 0.5rem; }
+      .logo { height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <img src="logo.png.png" alt="Logo" class="logo">
+    <h4 class="mb-3 text-center">Iniciar sesión</h4>
+    <form id="loginForm" autocomplete="on" action="#">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" id="email" required autocomplete="username">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" class="form-control" id="password" required autocomplete="current-password">
+          <span class="input-group-text show-hide" id="togglePassword" title="Mostrar/ocultar contraseña"><i class="bi bi-eye"></i></span>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-modern w-100 mt-2">Entrar</button>
+      <button type="button" class="btn btn-secondary w-100 mt-2" id="goToAdmin">Supervisor</button>
+      <div id="msg" class="error-msg"></div>
+    </form>
+    <div class="mt-3 text-center">
+      <small>¿No tienes cuenta? <a href="#" id="showRegister">Regístrate</a></small>
+      <br>
+      <small><a href="#" id="showResetPassword">¿Olvidaste tu contraseña?</a></small>
+    </div>
+    <form id="registerForm" style="display:none;" autocomplete="on">
+      <h4 class="mb-3 text-center">Registro</h4>
+      <div class="mb-3">
+        <label for="regEmail" class="form-label">Email</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" id="regEmail" required autocomplete="username">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="regNombre" class="form-label">Nombre</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-person"></i></span>
+          <input type="text" class="form-control" id="regNombre" required autocomplete="name">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="regPassword" class="form-label">Contraseña</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" class="form-control" id="regPassword" required autocomplete="new-password">
+          <span class="input-group-text show-hide" id="toggleRegPassword" title="Mostrar/ocultar contraseña"><i class="bi bi-eye"></i></span>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="regFoto" class="form-label">Foto de perfil</label>
+        <input type="file" class="form-control" id="regFoto" accept="image/*">
+      </div>
+      <button type="submit" class="btn btn-modern w-100 mt-2">Registrarse</button>
+      <div id="regMsg" class="error-msg"></div>
+      <div class="mt-2 text-center">
+        <a href="#" id="showLogin">¿Ya tienes cuenta? Inicia sesión</a>
+      </div>
+    </form>
+    
+    <!-- Formulario de recuperación de contraseña -->
+    <form id="resetPasswordForm" style="display:none;" autocomplete="on">
+      <h4 class="mb-3 text-center">Recuperar contraseña</h4>
+      <div class="mb-3">
+        <label for="resetEmail" class="form-label">Email</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" class="form-control" id="resetEmail" required autocomplete="username">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-modern w-100 mt-2">Enviar email de recuperación</button>
+      <div id="resetMsg" class="error-msg"></div>
+      <div class="mt-2 text-center">
+        <a href="#" id="showLoginFromReset">Volver al login</a>
+      </div>
+    </form>
+  </div>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="auth.js"></script>
+  <script>
+    let authManager;
+
+    // Inicializar AuthManager cuando se cargue la página
+    document.addEventListener('DOMContentLoaded', async function() {
+      authManager = new AuthManager();
+      
+      // Esperar a que se inicialice
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Si ya está autenticado, redirigir a index.html
+      if (authManager.isAuthenticated()) {
+        window.location.href = 'index.html';
+      }
+    });
+
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const resetPasswordForm = document.getElementById('resetPasswordForm');
+    const msg = document.getElementById('msg');
+    const regMsg = document.getElementById('regMsg');
+    const resetMsg = document.getElementById('resetMsg');
+    const showRegister = document.getElementById('showRegister');
+    const showLogin = document.getElementById('showLogin');
+    const showResetPassword = document.getElementById('showResetPassword');
+    const showLoginFromReset = document.getElementById('showLoginFromReset');
+
+    showRegister.onclick = function(e) {
+      e.preventDefault();
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'block';
+      msg.classList.remove('active');
+    };
+    showLogin.onclick = function(e) {
+      e.preventDefault();
+      registerForm.style.display = 'none';
+      resetPasswordForm.style.display = 'none';
+      loginForm.style.display = 'block';
+      regMsg.classList.remove('active');
+      resetMsg.classList.remove('active');
+    };
+
+    showResetPassword.onclick = function(e) {
+      e.preventDefault();
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'none';
+      resetPasswordForm.style.display = 'block';
+      msg.classList.remove('active');
+      regMsg.classList.remove('active');
+    };
+
+    showLoginFromReset.onclick = function(e) {
+      e.preventDefault();
+      resetPasswordForm.style.display = 'none';
+      loginForm.style.display = 'block';
+      resetMsg.classList.remove('active');
+    };
+
+    // Mostrar/ocultar contraseña login
+    document.getElementById('togglePassword').onclick = function() {
+      const input = document.getElementById('password');
+      const icon = this.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+      }
+    };
+    // Mostrar/ocultar contraseña registro
+    document.getElementById('toggleRegPassword').onclick = function() {
+      const input = document.getElementById('regPassword');
+      const icon = this.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+      }
+    };
+
+    // Registro
+    registerForm.onsubmit = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim();
+      const nombre = document.getElementById('regNombre').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const fotoInput = document.getElementById('regFoto');
+      let foto = '';
+      if (fotoInput.files && fotoInput.files[0]) {
+        foto = await toBase64(fotoInput.files[0]);
+      }
+      if (!email || !password || !nombre) {
+        regMsg.textContent = 'Por favor completa todos los campos';
+        regMsg.classList.add('active');
+        return;
+      }
+
+      // Validar contraseña
+      if (password.length < 6) {
+        regMsg.textContent = 'La contraseña debe tener al menos 6 caracteres';
+        regMsg.classList.add('active');
+        return;
+      }
+
+      try {
+        regMsg.textContent = '⏳ Registrando...';
+        regMsg.classList.add('active');
+        
+        const result = await authManager.signUp(email, password, nombre, foto);
+        
+        if (result.success) {
+          regMsg.textContent = '¡Registro exitoso! Revisa tu email para confirmar tu cuenta.';
+          regMsg.classList.add('active');
+          setTimeout(() => {
+            registerForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            regMsg.classList.remove('active');
+          }, 3000);
+        } else {
+          regMsg.textContent = result.error;
+          regMsg.classList.add('active');
+        }
+      } catch (error) {
+        regMsg.textContent = 'Error en el registro. Intenta de nuevo.';
+        regMsg.classList.add('active');
+      }
+    };
+    // Función para convertir archivo a base64
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+      });
+    }
+
+    // Login
+    loginForm.onsubmit = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      
+      if (!email || !password) {
+        msg.textContent = 'Por favor completa todos los campos';
+        msg.classList.add('active');
+        return;
+      }
+
+      try {
+        msg.textContent = '⏳ Iniciando sesión...';
+        msg.classList.add('active');
+        
+        const result = await authManager.signIn(email, password);
+        
+        if (result.success) {
+          msg.classList.remove('active');
+          window.location.href = 'index.html';
+        } else {
+          msg.textContent = result.error;
+          msg.classList.add('active');
+        }
+      } catch (error) {
+        msg.textContent = 'Error al iniciar sesión. Intenta de nuevo.';
+        msg.classList.add('active');
+      }
+    };
+
+    // Recuperación de contraseña
+    resetPasswordForm.onsubmit = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('resetEmail').value.trim();
+      
+      if (!email) {
+        resetMsg.textContent = 'Por favor ingresa tu email';
+        resetMsg.classList.add('active');
+        return;
+      }
+
+      try {
+        resetMsg.textContent = '⏳ Enviando email...';
+        resetMsg.classList.add('active');
+        
+        const result = await authManager.resetPassword(email);
+        
+        if (result.success) {
+          resetMsg.textContent = 'Email enviado. Revisa tu bandeja de entrada.';
+          resetMsg.classList.add('active');
+          setTimeout(() => {
+            resetPasswordForm.style.display = 'none';
+            loginForm.style.display = 'block';
+            resetMsg.classList.remove('active');
+          }, 3000);
+        } else {
+          resetMsg.textContent = result.error;
+          resetMsg.classList.add('active');
+        }
+      } catch (error) {
+        resetMsg.textContent = 'Error al enviar el email. Intenta de nuevo.';
+        resetMsg.classList.add('active');
+      }
+    };
+
+    document.getElementById('goToAdmin').onclick = function() {
+      window.location.href = 'admin.html';
+    };
+  </script>
+</body>
+</html> 

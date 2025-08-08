@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlántica Distribución - B2B</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Nueva Navbar Moderna -->
+    <nav class="navbar-moderna">
+        <div class="navbar-container">
+            <!-- Primera fila: Logo, búsqueda, filtrar, carrito, mis pedidos, usuario -->
+            <div class="navbar-top">
+                <div class="navbar-brand">
+                    <img src="logo.png.png" alt="Logo Atlántica Distribución" class="brand-logo">
+                </div>
+                
+                <!-- Barra de búsqueda -->
+                <div class="navbar-search">
+                    <div class="search-container">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Buscar productos...">
+                        <button class="search-btn" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Botón Filtrar -->
+                <button class="btn-moderno btn-filtrar" id="toggleFiltrosBtn">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                    <span class="btn-text">Filtrar</span>
+                </button>
+                
+                <!-- Botón Carrito -->
+                <button class="btn-moderno btn-carrito" id="cartBtn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"/>
+                    </svg>
+                    <span class="btn-text">Carrito</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                
+                <!-- Botón Mis Pedidos -->
+                <button class="btn-moderno btn-pedidos" id="misPedidosBtn" data-bs-toggle="modal" data-bs-target="#pedidosModal">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span class="btn-text">Mis Pedidos</span>
+                </button>
+                
+                <!-- Ficha de usuario -->
+                <div class="user-profile" id="userProfile">
+                    <!-- Se llena dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- Filtros colapsables -->
+        <div class="filtros-container" id="filtrosContainer">
+            <div class="filtros-content">
+                <div class="filtro-grupo">
+                    <label class="filtro-label">Ordenar por:</label>
+                    <select class="select-moderno" id="ordenarSelect" onchange="ordenarPor(this.value)">
+                        <option value="">Ordenar por</option>
+                        <option value="precio-asc">Menor Precio</option>
+                        <option value="precio-desc">Mayor Precio</option>
+                        <option value="descuento">Con Descuento</option>
+                        <option value="id">Por ID</option>
+                    </select>
+                </div>
+                
+                <div class="filtro-grupo">
+                    <label class="filtro-label">Familia:</label>
+                    <select class="select-moderno" id="filtroFamilia">
+                        <option value="">Todas las familias</option>
+                    </select>
+                </div>
+                
+                <div class="filtro-grupo">
+                    <label class="filtro-label">Marca:</label>
+                    <select class="select-moderno" id="filtroMarca">
+                        <option value="">Todas las marcas</option>
+                    </select>
+                </div>
+                
+                <div class="filtro-grupo">
+                    <label class="filtro-label">Categoría:</label>
+                    <select class="select-moderno" id="filtroCategoria">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+                
+                <div class="filtro-grupo">
+                    <label class="filtro-label">&nbsp;</label>
+                    <button class="btn-moderno btn-limpiar-filtros" onclick="limpiarFiltros()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                        </svg>
+                        Limpiar Filtros
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lista de productos -->
+        <div class="productos-container">
+            <div class="productos-grid" id="productosGrid">
+                <!-- Los productos se cargan dinámicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Carrito Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Carrito de Compras</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Total: $<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="btn-moderno btn-comprar" onclick="procesarCompra()">Procesar Compra</button>
+        </div>
+    </div>
+
+    <!-- Modal de Pedidos Moderno -->
+    <div class="modal fade" id="pedidosModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-header-content">
+                        <div class="modal-title-section">
+                            <h5 class="modal-title">Mis Pedidos</h5>
+                            <p class="modal-subtitle">Historial de compras y pedidos</p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="pedidos-container">
+                        <!-- Filtros de pedidos -->
+                        <div class="pedidos-filtros">
+                            <div class="filtro-pedidos">
+                                <label>Estado:</label>
+                                <select class="select-moderno" id="filtroEstadoPedidos">
+                                    <option value="">Todos los estados</option>
+                                    <option value="pendiente">Pendiente</option>
+                                    <option value="confirmado">Confirmado</option>
+                                    <option value="en_proceso">En Proceso</option>
+                                    <option value="enviado">Enviado</option>
+                                    <option value="entregado">Entregado</option>
+                                    <option value="cancelado">Cancelado</option>
+                                </select>
+                            </div>
+                            <div class="filtro-pedidos">
+                                <label>Período:</label>
+                                <select class="select-moderno" id="filtroPeriodoPedidos">
+                                    <option value="">Todos los períodos</option>
+                                    <option value="7">Últimos 7 días</option>
+                                    <option value="30">Últimos 30 días</option>
+                                    <option value="90">Últimos 3 meses</option>
+                                    <option value="365">Último año</option>
+                                </select>
+                            </div>
+                                                    <button class="btn-moderno btn-limpiar-filtros" onclick="limpiarFiltrosPedidos()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                            </svg>
+                            Limpiar
+                        </button>
+                        </div>
+                        
+                        <!-- Lista de pedidos -->
+                        <div class="pedidos-list" id="pedidosList">
+                            <!-- Los pedidos se cargan dinámicamente -->
+                        </div>
+                        
+                        <!-- Estado vacío -->
+                        <div class="pedidos-empty" id="pedidosEmpty" style="display: none;">
+                            <div class="empty-state">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <h3>No hay pedidos</h3>
+                                <p>Realiza tu primera compra para ver tus pedidos aquí</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Resumen -->
+    <div class="modal fade" id="resumenModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-header-content">
+                        <div class="modal-title-section">
+                            <h5 class="modal-title">Resumen de Compra</h5>
+                            <p class="modal-subtitle">Confirma tu pedido y método de entrega</p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <!-- Resumen del pedido -->
+                    <div class="resumen-pedido">
+                        <h6 class="resumen-titulo">Resumen de tu pedido:</h6>
+                        <div id="resumenContent" class="resumen-items"></div>
+                        <div class="resumen-total">
+                            <span class="total-label">Total:</span>
+                            <span class="total-amount" id="totalAmount"></span>
+                        </div>
+                    </div>
+
+                    <!-- Opciones de entrega -->
+                    <div class="opciones-entrega">
+                        <h6 class="entrega-titulo">Método de entrega:</h6>
+                        
+                        <!-- Opción Retiro en Depósito -->
+                        <div class="opcion-entrega" id="opcionRetiro">
+                            <div class="opcion-header">
+                                <input type="radio" name="tipoEntrega" id="retiroRadio" value="retiro" class="opcion-radio">
+                                <label for="retiroRadio" class="opcion-label">
+                                    <div class="opcion-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                                        </svg>
+                                    </div>
+                                    <div class="opcion-info">
+                                        <span class="opcion-titulo">Retiro en depósito</span>
+                                        <span class="opcion-descripcion">25 de Mayo 5168, Mar del Plata, Buenos Aires, Argentina</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <!-- Selector de fecha para retiro -->
+                            <div class="fecha-selector" id="fechaRetiroContainer" style="display: none;">
+                                <label for="fechaRetiro" class="fecha-label">Selecciona fecha de retiro:</label>
+                                <select class="select-moderno" id="fechaRetiro">
+                                    <option value="">Selecciona una fecha</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Opción Envío a Domicilio -->
+                        <div class="opcion-entrega" id="opcionDomicilio">
+                            <div class="opcion-header">
+                                <input type="radio" name="tipoEntrega" id="domicilioRadio" value="domicilio" class="opcion-radio">
+                                <label for="domicilioRadio" class="opcion-label">
+                                    <div class="opcion-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                        </svg>
+                                    </div>
+                                    <div class="opcion-info">
+                                        <span class="opcion-titulo">Envío a domicilio</span>
+                                        <span class="opcion-descripcion">Domicilio del usuario</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-moderno btn-cancelar" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn-moderno btn-confirmar" onclick="confirmarCompra()" id="btnConfirmar" disabled>Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="auth.js"></script>
+    <script src="scripts.js"></script>
+</body>
+</html>
